@@ -2,6 +2,11 @@
 
 # Controle de versões — Atividade3-EdN
 
+## 1.0.1 documental — classificador de idade (01/12/2026)
+
+- O classificador exige idade inteira a partir de zero e mantém as quatro faixas do enunciado. A leitura pelo terminal trata valores inválidos e fim da entrada com mensagem e código de saída 1.
+- A suíte documentada em `docs/PLANO_TESTES.md` verifica as transições entre faixas, o valor zero e os casos inválidos.
+
 **1.0.0 — 11/11/2026 — código `1785b33bb05e6e43ccd253f6f676e98092676c2f`**. Relato de inspeção, não de execução funcional.
 
 | Arquivo | ID | Versão |
