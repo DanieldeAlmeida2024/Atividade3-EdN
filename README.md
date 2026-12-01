@@ -17,15 +17,14 @@ python areaDeCircunferencia.py
 python -m unittest discover -s tests -v
 ```
 
-Os testes exercitam o cálculo de área, as faixas de IMC e o calendário de anos bissextos, incluindo entradas inválidas e execução de CLI. Os testes de comportamento concentram-se nos módulos de área, IMC e ano bissexto.
+Os testes exercitam área, idade, IMC, temperatura e anos bissextos. A suíte cobre regras de cálculo e classificação, entradas inválidas e execução de scripts pelo terminal.
 
 ## Regras e casos testados
 
 - **Área de círculo:** saída `A=12.5664` para raio 2, com **quatro casas decimais** conforme o enunciado; raio negativo e valores não finitos são rejeitados.
+- **Idade:** a partir de zero, as faixas são Criança (0–12), Adolescente (13–17), Adulto (18–59) e Idoso (60 ou mais). Entrada negativa, fracionária, vazia ou não numérica encerra o exercício com código 1 e uma mensagem de erro.
 - **IMC:** altura zero/negativa e peso inválido deixam de causar divisão por zero ou resultado sem sentido. As quatro faixas são testadas em seus limites; o exercício não substitui orientação clínica.
 - **Ano bissexto:** considera a exceção dos séculos (1900 não, 2000 sim) e rejeita anos não positivos.
-
-Comandos: `python -m unittest discover -s tests -v`. Os três módulos descritos possuem cenários funcionais automatizados.
 
 ## Navegação
 [Requisitos](docs/REQUISITOS.md), [estrutura](docs/ARQUITETURA.md), [UML](docs/UML.puml), [plano de testes](docs/PLANO_TESTES.md) e [guia de IA](AGENTS.md).

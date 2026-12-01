@@ -1,4 +1,4 @@
-"""Testes reais para os exercícios de área, IMC e ano bissexto."""
+"""Testes de comportamento dos exercícios de Python."""
 import importlib.util
 import math
 import pathlib
@@ -19,6 +19,7 @@ area = importar("areaDeCircunferencia.py")
 imc = importar("calculadoraIMC.py")
 bissexto = importar("verificadorAnoBissexto.py")
 temperatura = importar("conversorTemperatura.py")
+classificador = importar("classificadorDeIdade.py")
 
 
 class RegrasTestes(unittest.TestCase):
@@ -91,6 +92,38 @@ class RegrasTestes(unittest.TestCase):
         self.assertNotEqual(0, p.returncode)
         self.assertIn("Erro:", p.stderr)
         self.assertNotIn("Traceback", p.stderr)
+
+    def test_classificar_idade_rejeita_valores_fora_do_dominio(self):
+        for idade in (-1, 12.0, "12", True):
+            with self.subTest(idade=idade), self.assertRaises(ValueError):
+                classificador.classificar_idade(idade)
+
+    def test_cli_idade_classifica_as_fronteiras_do_enunciado(self):
+        casos = (
+            (0, "Criança"), (12, "Criança"), (13, "Adolescente"),
+            (17, "Adolescente"), (18, "Adulto"), (59, "Adulto"), (60, "Idoso"),
+        )
+        for idade, faixa in casos:
+            with self.subTest(idade=idade):
+                resultado = subprocess.run(
+                    [sys.executable, str(ROOT / "classificadorDeIdade.py")],
+                    input=f"{idade}\n", capture_output=True, text=True, timeout=10,
+                )
+                self.assertEqual(0, resultado.returncode, resultado.stderr)
+                self.assertEqual(f"Digite sua idade: {faixa}", resultado.stdout.strip())
+
+    def test_cli_idade_rejeita_entrada_invalida_sem_traceback(self):
+        for entrada in ("-1\n", "abc\n", "12.5\n", "\n", ""):
+            with self.subTest(entrada=entrada):
+                resultado = subprocess.run(
+                    [sys.executable, str(ROOT / "classificadorDeIdade.py")],
+                    input=entrada, capture_output=True, text=True, timeout=10,
+                )
+                self.assertEqual(1, resultado.returncode)
+                self.assertEqual("Digite sua idade: ", resultado.stdout)
+                self.assertEqual(
+                    "Erro: informe uma idade inteira não negativa.", resultado.stderr.strip()
+                )
 
 
 if __name__ == "__main__":
