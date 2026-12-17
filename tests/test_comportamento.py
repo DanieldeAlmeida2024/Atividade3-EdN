@@ -86,6 +86,38 @@ class RegrasTestes(unittest.TestCase):
         self.assertEqual(0, p.returncode, p.stderr)
         self.assertIn("A=12.5664", p.stdout)
 
+    def test_cli_media_aprova_com_media_exata_sete(self):
+        resultado = subprocess.run(
+            [sys.executable, str(ROOT / "calculadoraMedia.py")],
+            input="4.0 7.8 8.2 5.8\n", capture_output=True, text=True, timeout=10
+        )
+        self.assertEqual(0, resultado.returncode, resultado.stderr)
+        self.assertEqual("Media: 7.0\nAluno aprovado.\n", resultado.stdout)
+
+    def test_cli_media_encaminha_ao_exame_com_media_exata_cinco(self):
+        resultado = subprocess.run(
+            [sys.executable, str(ROOT / "calculadoraMedia.py")],
+            input="4.0 4.1 5.2 8.9\n5.0\n", capture_output=True, text=True, timeout=10
+        )
+        self.assertEqual(0, resultado.returncode, resultado.stderr)
+        self.assertEqual(
+            "Media: 5.0\nAluno em exame.\nNota do exame: 5.0\n"
+            "Aluno aprovado.\nMedia final: 5.0\n",
+            resultado.stdout,
+        )
+
+    def test_cli_media_compara_antes_de_arredondar_para_exibir(self):
+        resultado = subprocess.run(
+            [sys.executable, str(ROOT / "calculadoraMedia.py")],
+            input="7.0 7.0 7.0 6.9\n3.0\n", capture_output=True, text=True, timeout=10
+        )
+        self.assertEqual(0, resultado.returncode, resultado.stderr)
+        self.assertEqual(
+            "Media: 7.0\nAluno em exame.\nNota do exame: 3.0\n"
+            "Aluno reprovado.\nMedia final: 5.0\n",
+            resultado.stdout,
+        )
+
     def test_cli_imc_rejeita_altura_zero_sem_traceback(self):
         p = subprocess.run([sys.executable, str(ROOT / "calculadoraIMC.py")],
                            input="80\n0\n", capture_output=True, text=True, timeout=10)
