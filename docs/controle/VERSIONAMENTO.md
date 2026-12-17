@@ -2,6 +2,11 @@
 
 # Controle de versões — Atividade3-EdN
 
+## 1.0.2 documental — limites da média escolar (17/12/2026)
+
+- A calculadora lê as notas como decimais e aplica os limites ao valor calculado. O formato de saída segue com uma casa decimal.
+- CT-03 e CT-04 cobrem médias exatas 5 e 7 e um caso em que a exibição arredondada cruza o limite.
+
 ## 1.0.1 documental — classificador de idade (01/12/2026)
 
 - O classificador exige idade inteira a partir de zero e mantém as quatro faixas do enunciado. A leitura pelo terminal trata valores inválidos e fim da entrada com mensagem e código de saída 1.

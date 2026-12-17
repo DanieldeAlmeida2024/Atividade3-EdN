@@ -10,14 +10,14 @@ Python 3.10+ e terminal local. Exercícios separados, não API/serviço em produ
 python areaDeCircunferencia.py
 ```
 
-**Outros scripts:** `areaDeCircunferencia.py, calculadoraIMC.py, classificadorDeIdade.py, conversorTemperatura.py, verificadorAnoBissexto.py`.
+**Outros scripts:** `calculadoraIMC.py`, `classificadorDeIdade.py`, `conversorTemperatura.py`, `verificadorAnoBissexto.py`, `calculadoraComissao.py` e `calculadoraMedia.py`.
 
 ## Executar testes de comportamento
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Os testes exercitam área, idade, IMC, temperatura e anos bissextos. A suíte cobre regras de cálculo e classificação, entradas inválidas e execução de scripts pelo terminal.
+Os testes exercitam área, idade, IMC, temperatura, anos bissextos e média escolar. A suíte cobre regras de cálculo e classificação, entradas inválidas e execução de scripts pelo terminal.
 
 ## Regras e casos testados
 
@@ -25,6 +25,7 @@ Os testes exercitam área, idade, IMC, temperatura e anos bissextos. A suíte co
 - **Idade:** a partir de zero, as faixas são Criança (0–12), Adolescente (13–17), Adulto (18–59) e Idoso (60 ou mais). Entrada negativa, fracionária, vazia ou não numérica encerra o exercício com código 1 e uma mensagem de erro.
 - **IMC:** altura zero/negativa e peso inválido deixam de causar divisão por zero ou resultado sem sentido. As quatro faixas são testadas em seus limites; o exercício não substitui orientação clínica.
 - **Ano bissexto:** considera a exceção dos séculos (1900 não, 2000 sim) e rejeita anos não positivos.
+- **Média escolar:** usa aritmética decimal para decidir aprovação, exame e reprovação pelos valores calculados. A saída mostra uma casa decimal.
 
 ## Navegação
 [Requisitos](docs/REQUISITOS.md), [estrutura](docs/ARQUITETURA.md), [UML](docs/UML.puml), [plano de testes](docs/PLANO_TESTES.md) e [guia de IA](AGENTS.md).
