@@ -2,6 +2,10 @@
 
 # Controle de versões — Atividade3-EdN
 
+## Runtime das ações do CI · 17/12/2026
+
+Checkout 7.0.1 e setup-python 6.3.0 executam em Node.js 24. O job usa Python 3.12 para executar a suíte de exercícios e documentação.
+
 ## 1.0.2 documental — limites da média escolar (17/12/2026)
 
 - A calculadora lê as notas como decimais e aplica os limites ao valor calculado. O formato de saída segue com uma casa decimal.
