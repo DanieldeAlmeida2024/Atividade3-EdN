@@ -1,14 +1,28 @@
 """Cálculo didático de IMC com validação de peso e altura."""
 import math
 
+
+def _positivo_finito(valor) -> bool:
+    try:
+        return type(valor) in (int, float) and valor > 0 and math.isfinite(valor)
+    except OverflowError:
+        return False
+
+
 def calcular_imc(peso: float, altura: float) -> float:
-    if not all(isinstance(valor, (int, float)) and math.isfinite(valor) and valor > 0
-               for valor in (peso, altura)):
+    if not all(_positivo_finito(valor) for valor in (peso, altura)):
         raise ValueError("Peso e altura devem ser números finitos maiores que zero.")
-    return peso / altura ** 2
+    try:
+        imc = peso / altura ** 2
+    except (OverflowError, ZeroDivisionError):
+        raise ValueError("Altura fora da faixa de cálculo.") from None
+    if not _positivo_finito(imc):
+        raise ValueError("IMC fora da faixa de cálculo.")
+    return imc
+
 
 def classificar_imc(imc: float) -> str:
-    if not isinstance(imc, (float, int)) or not math.isfinite(imc) or imc <= 0:
+    if not _positivo_finito(imc):
         raise ValueError("IMC deve ser um número finito positivo.")
     if imc < 18.5:
         return "Abaixo do peso"

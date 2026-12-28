@@ -23,6 +23,14 @@ classificador = importar("classificadorDeIdade.py")
 
 
 class RegrasTestes(unittest.TestCase):
+    def test_imc_rejeita_booleanos_e_resultados_fora_da_faixa(self):
+        for peso, altura in ((True, 1.7), (70, True), (70, 1e-200), (70, 1e200),
+                             (1e308, 0.1), (10**400, 1)):
+            with self.subTest(peso=peso, altura=altura), self.assertRaises(ValueError):
+                imc.calcular_imc(peso, altura)
+        with self.assertRaises(ValueError):
+            imc.classificar_imc(True)
+
     def test_area_calculo(self):
         self.assertAlmostEqual(12.5663706, area.calcular_area(2))
         self.assertEqual(0, area.calcular_area(0))
